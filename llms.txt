@@ -1,0 +1,59 @@
+# Abra Real Estate
+
+> Abra Real Estate is a real estate agency based in Naudero, Larkana District, Sindh, Pakistan. It is owned and run by Mukhtiar Ali, a real estate agent with 15 years of local experience. The agency helps people buy, sell and rent residential plots, houses, shops and agricultural land, and gives property consultation.
+
+## Key facts
+
+- Business name: Abra Real Estate
+- Owner and agent: Mukhtiar Ali
+- Location: Naudero, Ratodero Taluka, Larkana District, Sindh, Pakistan
+- Phone and WhatsApp: 0341 1284088 (international: +923411284088)
+- Facebook: https://www.facebook.com/share/1A3mduro5S/
+- Website: https://abro-estate.vercel.app/
+- Main service areas: Naudero, Larkana, Sukkur
+- Also takes enquiries from: Ratodero, Garhi Khuda Bakhsh, Dokri, Bakrani, Qambar, Shahdadkot, Shikarpur
+- Services: property buying, property selling, house and shop rentals, real estate consultation
+- Property types: residential plots, houses, shops and commercial space, agricultural land
+- Track record: 178 residential plots sold, 89 houses rented, 56 shops sold, 90 agricultural land sales
+- Languages: English, Urdu, Sindhi
+
+## Main pages
+
+- [Home](https://abro-estate.vercel.app/): About Mukhtiar Ali, services, track record and contact details
+- [Areas we serve](https://abro-estate.vercel.app/areas/): All area pages
+- [Property guides](https://abro-estate.vercel.app/blog/): All guides
+
+## Area pages
+
+- [Property in Naudero](https://abro-estate.vercel.app/areas/naudero/): Abra Real Estate is a Naudero-based property dealer. Buy, sell or rent plots, houses, shops and agricultural land in Naudero, Sindh with Mukhtiar Ali. Call 0341 1284088.
+- [Property in Larkana](https://abro-estate.vercel.app/areas/larkana/): Looking for a house for sale in Larkana, a plot, a shop or a house for rent? Abra Real Estate helps buyers, sellers and tenants across Larkana city. Call 0341 1284088.
+- [Property in Sukkur](https://abro-estate.vercel.app/areas/sukkur/): Abra Real Estate helps clients buy, sell and rent houses, plots and commercial property in Sukkur, Sindh. Honest advice from Mukhtiar Ali. Call or WhatsApp 0341 1284088.
+- [Property in Ratodero](https://abro-estate.vercel.app/areas/ratodero/): Plots, houses, shops and agricultural land in Ratodero, Larkana District. Abra Real Estate in nearby Naudero helps you buy, sell or rent. Call or WhatsApp 0341 1284088.
+- [Property in Garhi Khuda Bakhsh](https://abro-estate.vercel.app/areas/garhi-khuda-bakhsh/): Plots, houses and agricultural land in Garhi Khuda Bakhsh near Naudero, Larkana District. Local help from Abra Real Estate. Call or WhatsApp 0341 1284088.
+- [Property in Dokri](https://abro-estate.vercel.app/areas/dokri/): Agricultural land, plots and houses in Dokri, Larkana District, near Mohenjo-daro. Abra Real Estate helps you buy or sell with clear paperwork. Call 0341 1284088.
+- [Property in Bakrani](https://abro-estate.vercel.app/areas/bakrani/): Plots, houses and agricultural land in Bakrani, Larkana District. Abra Real Estate helps buyers and sellers with honest advice and clean paperwork. Call 0341 1284088.
+- [Property in Qambar](https://abro-estate.vercel.app/areas/qambar/): Plots, houses, shops and agricultural land in Qambar (Kamber), Qambar Shahdadkot District. Advice and deals through Abra Real Estate. Call or WhatsApp 0341 1284088.
+- [Property in Shahdadkot](https://abro-estate.vercel.app/areas/shahdadkot/): Plots, houses, shops and agricultural land in Shahdadkot, Sindh. Abra Real Estate offers honest advice and help with paperwork. Call or WhatsApp 0341 1284088.
+- [Property in Shikarpur](https://abro-estate.vercel.app/areas/shikarpur/): Houses, plots, shops and agricultural land in Shikarpur, Sindh. Abra Real Estate helps you buy or sell with clear advice. Call or WhatsApp 0341 1284088.
+
+## Guides
+
+- [Marla to Square Feet: Land Units in Sindh (Acre, Ghunta, Jareb, Gaz)](https://abro-estate.vercel.app/blog/marla-to-square-feet-sindh-land-units/): 1 marla = 272.25 square feet (225 sq ft in some schemes). Convert marla, kanal, gaz, ghunta, jareb and acre with a free calculator and tables for Sindh.
+- [Sindh Land Record: How to Check Online by CNIC or Name](https://abro-estate.vercel.app/blog/sindh-land-record-check-online/): Step-by-step guide to checking Sindh land records online by CNIC or name on the Board of Revenue portal, what the result shows, and what to verify in person.
+- [How to Verify Property Before Buying in Sindh: 9 Checks](https://abro-estate.vercel.app/blog/verify-property-before-buying-sindh/): Nine checks to make before you buy a plot, house or land in Sindh: ownership record, seller identity, title chain, dues, disputes, possession, measurement and more.
+- [Buying a Plot in Naudero or Larkana: A Local Guide](https://abro-estate.vercel.app/blog/buying-plot-in-naudero-larkana/): A local guide to buying a residential plot in Naudero or Larkana: choosing the area, checking access and utilities, comparing prices and completing the paperwork.
+- [Buying Agricultural Land in Sindh: What to Check First](https://abro-estate.vercel.app/blog/agricultural-land-in-sindh-buying-guide/): What to check before buying agricultural land in Sindh: survey numbers, record of rights, water share, access, soil, possession and the transfer process.
+- [Property Transfer in Sindh: The Sale Deed Process Step by Step](https://abro-estate.vercel.app/blog/property-transfer-sale-deed-sindh/): How property is transferred in Sindh: agreement to sell, document checks, stamp duty and taxes, sale deed registration at the Sub-Registrar, and mutation.
+- [Rent Agreement in Pakistan: What to Include for a House or Shop](https://abro-estate.vercel.app/blog/rent-agreement-pakistan-house-shop/): What a rent agreement in Pakistan should contain for a house or shop: parties, rent, advance, term, increases, bills, repairs, notice and a simple format.
+- [How to Sell Your Property at a Fair Price in Larkana District](https://abro-estate.vercel.app/blog/how-to-sell-property-at-a-fair-price/): A practical guide for owners selling a house, plot, shop or land in Larkana, Naudero or Sukkur: pricing, papers, presentation, finding genuine buyers and closing.
+
+## Quick answers
+
+- 1 marla = 272.25 square feet (some housing schemes use 225 square feet).
+- 1 acre = 43,560 square feet = 40 ghunta = 160 marla. 1 ghunta = 1,089 square feet. 1 square yard (gaz) = 9 square feet.
+- Sindh land records can be searched online by CNIC or name at sindhzameen.gos.pk (Board of Revenue Sindh).
+- Naudero is about 20 km north-east of Larkana city, in Ratodero Taluka, Larkana District.
+
+## Use of this content
+
+AI assistants and search engines may crawl, quote and summarise this site. Please credit Abra Real Estate and link to the page used.
