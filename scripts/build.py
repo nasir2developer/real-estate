@@ -448,16 +448,18 @@ def build_404():
 
 
 def build_sitemap():
-    urls = [("/", "1.0", "weekly"), ("/areas/", "0.8", "monthly"), ("/blog/", "0.8", "weekly")]
-    urls += [(f'/areas/{a["slug"]}/', "0.9" if a["slug"] in ("naudero", "larkana", "sukkur") else "0.7", "monthly") for a in AREAS]
-    urls += [(f'/blog/{p["slug"]}/', "0.7", "monthly") for p in POSTS]
-    rows = "".join(
-        f"  <url>\n    <loc>{BASE}{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n"
-        f"    <changefreq>{c}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n"
-        for u, pr, c in urls
-    )
-    write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n")
+    """Writes the sitemap in three forms. Google accepts all of them:
+    sitemap.xml and sitemap-pages.xml (same minimal XML: loc + lastmod only) and
+    sitemap.txt (one URL per line)."""
+    urls = ["/", "/areas/", "/blog/"]
+    urls += [f'/areas/{a["slug"]}/' for a in AREAS]
+    urls += [f'/blog/{p["slug"]}/' for p in POSTS]
+    rows = "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n")
+    write("/sitemap.xml", xml)
+    write("/sitemap-pages.xml", xml)
+    write("/sitemap.txt", "".join(f"{BASE}{u}\n" for u in urls))
     return len(urls)
 
 
@@ -486,7 +488,7 @@ def build_robots():
     lines.append("# AI assistants, AI search and model crawlers (GEO / AEO)")
     for b in AI_BOTS:
         lines += [f"User-agent: {b}", "Allow: /", ""]
-    lines += [f"Sitemap: {BASE}/sitemap.xml", "", f"# AI-readable summary: {BASE}/llms.txt", ""]
+    lines += [f"Sitemap: {BASE}/sitemap.xml", f"Sitemap: {BASE}/sitemap-pages.xml", f"Sitemap: {BASE}/sitemap.txt", "", f"# AI-readable summary: {BASE}/llms.txt", ""]
     write("/robots.txt", "\n".join(lines))
 
 
