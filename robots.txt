@@ -121,7 +121,5 @@ User-agent: PetalBot
 Allow: /
 
 Sitemap: https://abro-estate.vercel.app/sitemap.xml
-Sitemap: https://abro-estate.vercel.app/sitemap-pages.xml
-Sitemap: https://abro-estate.vercel.app/sitemap.txt
 
 # AI-readable summary: https://abro-estate.vercel.app/llms.txt

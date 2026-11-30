@@ -208,6 +208,7 @@ def page(*, path, title, desc, body, schemas, image="hero", og_type="website", c
     </div>
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> Abra Real Estate · Mukhtiar Ali. All rights reserved.</span>
+      <a href="/sitemap/">Sitemap</a>
       <a href="#main">Back to top ↑</a>
     </div>
   </div>
@@ -447,20 +448,87 @@ def build_404():
     write("/404.html", out)
 
 
+SITEMAP_XSL = """<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:s="http://www.sitemaps.org/schemas/sitemap/0.9">
+<xsl:output method="html" encoding="UTF-8" indent="yes"/>
+<xsl:template match="/">
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sitemap | Abra Real Estate</title>
+<style>
+body{margin:0;padding:32px 20px;background:#F7F5EF;color:#30332F;font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto}h1{font:500 30px Georgia,serif;color:#244A3A;margin:0 0 6px}
+p{color:#666B62;margin:0 0 22px}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid rgba(36,74,58,.16);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid rgba(48,51,47,.1);font-size:15px}
+th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#666B62;background:rgba(36,74,58,.06)}
+a{color:#244A3A}td:last-child{white-space:nowrap;color:#666B62}
+</style></head><body><main>
+<h1>Abra Real Estate sitemap</h1>
+<xsl:choose>
+<xsl:when test="s:sitemapindex">
+<p>This index lists <xsl:value-of select="count(s:sitemapindex/s:sitemap)"/> sitemaps, one per section of the site.</p>
+<table><tr><th>Sitemap</th><th>Last modified</th></tr>
+<xsl:for-each select="s:sitemapindex/s:sitemap"><tr><td><a href="{s:loc}"><xsl:value-of select="s:loc"/></a></td><td><xsl:value-of select="s:lastmod"/></td></tr></xsl:for-each>
+</table></xsl:when>
+<xsl:otherwise>
+<p>This sitemap lists <xsl:value-of select="count(s:urlset/s:url)"/> pages. <a href="/sitemap.xml">Back to the sitemap index</a></p>
+<table><tr><th>Page</th><th>Last modified</th></tr>
+<xsl:for-each select="s:urlset/s:url"><tr><td><a href="{s:loc}"><xsl:value-of select="s:loc"/></a></td><td><xsl:value-of select="s:lastmod"/></td></tr></xsl:for-each>
+</table></xsl:otherwise>
+</xsl:choose>
+</main></body></html>
+</xsl:template>
+</xsl:stylesheet>
+"""
+
+XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n'
+
+
+def sitemap_groups():
+    """Sitemap sections: (file name, label, [(path, title)])."""
+    return [
+        ("sitemap-pages.xml", "Main pages", [
+            ("/", "Home"), ("/areas/", "Areas we serve"), ("/blog/", "Property guides"), ("/sitemap/", "Sitemap")]),
+        ("sitemap-locations.xml", "Locations", [(f'/areas/{a["slug"]}/', "Property in " + a["name"]) for a in AREAS]),
+        ("sitemap-blogs.xml", "Blogs and guides", [(f'/blog/{p["slug"]}/', p["title"]) for p in POSTS]),
+    ]
+
+
 def build_sitemap():
-    """Writes the sitemap in three forms. Google accepts all of them:
-    sitemap.xml and sitemap-pages.xml (same minimal XML: loc + lastmod only) and
-    sitemap.txt (one URL per line)."""
-    urls = ["/", "/areas/", "/blog/"]
-    urls += [f'/areas/{a["slug"]}/' for a in AREAS]
-    urls += [f'/blog/{p["slug"]}/' for p in POSTS]
-    rows = "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
-    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n")
-    write("/sitemap.xml", xml)
-    write("/sitemap-pages.xml", xml)
-    write("/sitemap.txt", "".join(f"{BASE}{u}\n" for u in urls))
-    return len(urls)
+    """sitemap.xml is an index of one sitemap per section. sitemap.txt lists every URL."""
+    groups = sitemap_groups()
+    for name, _label, items in groups:
+        rows = "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u, _t in items)
+        write("/" + name, XML_HEAD + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n")
+    rows = "".join(f"<sitemap><loc>{BASE}/{name}</loc><lastmod>{TODAY}</lastmod></sitemap>\n" for name, _l, _i in groups)
+    write("/sitemap.xml", XML_HEAD + '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</sitemapindex>\n")
+    write("/sitemap.xsl", SITEMAP_XSL)
+    write("/sitemap.txt", "".join(f"{BASE}{u}\n" for _n, _l, items in groups for u, _t in items))
+    return sum(len(i) for _n, _l, i in groups)
+
+
+def build_html_sitemap():
+    path = "/sitemap/"
+    trail = [("Home", "/"), ("Sitemap", path)]
+    blocks = "".join(
+        f"<h2>{esc(label)}</h2><ul>" + "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for u, t in items if u != path) + "</ul>"
+        for _n, label, items in sitemap_groups()
+    )
+    body = f"""
+<section class="page-hero">
+  <div class="narrow">
+    {crumbs_html(trail)}
+    <div class="eyebrow">Sitemap</div>
+    <h1>Every page on this site</h1>
+    <p class="sub">All pages of Abra Real Estate, grouped by section. Search engines can use the <a href="/sitemap.xml">XML sitemap</a>.</p>
+  </div>
+</section>
+<div class="section"><div class="narrow prose">{blocks}</div></div>
+"""
+    title = "Sitemap | Abra Real Estate"
+    desc = "All pages of the Abra Real Estate website: main pages, locations around Naudero, Larkana and Sukkur, and property guides."
+    schemas = [{"@context": "https://schema.org", "@type": "WebPage", "@id": BASE + path, "url": BASE + path, "name": title,
+                "description": desc, "isPartOf": {"@type": "WebSite", "@id": BASE + "/#website"}}, breadcrumb_ld(trail)]
+    write(path, page(path=path, title=title, desc=desc, body=body, schemas=schemas))
 
 
 AI_BOTS = [
@@ -488,7 +556,7 @@ def build_robots():
     lines.append("# AI assistants, AI search and model crawlers (GEO / AEO)")
     for b in AI_BOTS:
         lines += [f"User-agent: {b}", "Allow: /", ""]
-    lines += [f"Sitemap: {BASE}/sitemap.xml", f"Sitemap: {BASE}/sitemap-pages.xml", f"Sitemap: {BASE}/sitemap.txt", "", f"# AI-readable summary: {BASE}/llms.txt", ""]
+    lines += [f"Sitemap: {BASE}/sitemap.xml", "", f"# AI-readable summary: {BASE}/llms.txt", ""]
     write("/robots.txt", "\n".join(lines))
 
 
@@ -551,6 +619,7 @@ def main():
     for p in POSTS:
         build_post(p)
     build_blog_index()
+    build_html_sitemap()
     build_404()
     build_robots()
     build_llms()

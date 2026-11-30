@@ -1,6 +1,7 @@
 https://abro-estate.vercel.app/
 https://abro-estate.vercel.app/areas/
 https://abro-estate.vercel.app/blog/
+https://abro-estate.vercel.app/sitemap/
 https://abro-estate.vercel.app/areas/naudero/
 https://abro-estate.vercel.app/areas/larkana/
 https://abro-estate.vercel.app/areas/sukkur/
