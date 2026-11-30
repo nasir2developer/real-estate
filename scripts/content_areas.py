@@ -280,3 +280,99 @@ AREAS = [
         "nearby": ["sukkur", "ratodero", "naudero"],
     },
 ]
+
+
+# Town-specific sections: how to get there, where the records are kept, and
+# what to check when buying in that place. Keyed by slug.
+EXTRA = {
+    "naudero": {
+        "getting": "Naudero is reached from Larkana by the road that runs north-east out of the city and carries on to Ratodero. Most people from the surrounding villages come into Naudero for its bazaar, banks and transport, and travel on to Larkana for hospitals, colleges and government offices.",
+        "records": "Naudero falls under Ratodero Taluka, so agricultural land here is recorded deh by deh with the Mukhtiarkar's office in Ratodero, and sale deeds are registered with the Sub-Registrar for the taluka. District-level matters go to Larkana.",
+        "tips": [
+            "Inside the town, check the width of the street and whether it floods in the monsoon before agreeing a price for a plot.",
+            "For farmland, confirm which deh the survey number belongs to, since Naudero is surrounded by several dehs with similar-sounding names.",
+            "Family land is common here. Make sure every heir is recorded and present before you pay a token.",
+        ],
+    },
+    "larkana": {
+        "getting": "Larkana is the transport hub of the district. Roads run north-east to Naudero and Ratodero, west to Qambar, south to Bakrani, Dokri and Mohenjo-daro, and east across the Indus towards Khairpur and Sukkur. Mohenjo-daro airport lies to the south of the city.",
+        "records": "Inside the city, plots and houses are held on municipal, development authority or housing scheme records, and transfers are registered with the Sub-Registrar in Larkana. Agricultural land in Larkana Taluka is on the revenue record with the Mukhtiarkar's office. Always ask which record your property is on, because the checks are different.",
+        "tips": [
+            "For a house, compare the covered area in the papers with what is actually built, and ask whether the building plan was approved.",
+            "For a plot in a scheme, see the approved layout plan and confirm your plot number is on it.",
+            "If you are buying to rent out, look at how close the property is to the hospitals, colleges and offices that tenants need.",
+        ],
+    },
+    "sukkur": {
+        "getting": "Sukkur sits on the National Highway (N-5) and the main railway line, with the Sukkur to Multan motorway (M-5) starting nearby and an airport on the edge of the city. From Larkana District the usual routes cross the Indus to reach the city.",
+        "records": "Sukkur District is divided into the talukas of Sukkur City, New Sukkur, Rohri, Pano Aqil and Salehpat. City property is held on municipal or scheme records and registered with the Sub-Registrar for the area, while farmland in the outer talukas is on the revenue record.",
+        "tips": [
+            "Prices change quickly from one road to the next, so compare with recent sales on the same road, not across the city.",
+            "For commercial property, check the permitted use and the parking and loading arrangements.",
+            "In older parts of the city, confirm the exact boundaries and any shared walls or passages.",
+        ],
+    },
+    "ratodero": {
+        "getting": "Ratodero stands where the road from Larkana and Naudero meets the Indus Highway (N-55), which runs north towards Shikarpur and Kashmore and south towards Larkana and Dadu. The M-8 motorway heads west from here towards Balochistan.",
+        "records": "Ratodero is the taluka headquarters, so the Mukhtiarkar's office that keeps the land record for Ratodero, Naudero and Garhi Khuda Bakhsh is in the town itself. That makes it straightforward to get a certified copy of the record before a deal.",
+        "tips": [
+            "For roadside plots, ask about the highway's right of way. Land inside it cannot be built on.",
+            "For shops, count the passing trade at different times of day before you agree a rent or a price.",
+            "For farmland, ask neighbouring growers how reliable the water has been at that end of the watercourse.",
+        ],
+    },
+    "garhi-khuda-bakhsh": {
+        "getting": "Garhi Khuda Bakhsh is reached by a short road from Naudero. Visitors to the mausoleum arrive through Naudero or directly from Larkana, and the roads become very busy around the annual anniversaries held there.",
+        "records": "The village is in the Naudero union council of Ratodero Taluka. Land around it is on the revenue record kept at the Mukhtiarkar's office in Ratodero, identified by deh and survey number.",
+        "tips": [
+            "Most land here is agricultural, so the water supply matters more than the distance from the road.",
+            "Check carefully for co-owners. Holdings in this area have often passed through several generations.",
+            "If a plot is near the mausoleum, ask about any restrictions on building before you commit.",
+        ],
+    },
+    "dokri": {
+        "getting": "Dokri lies south of Larkana on the road that passes Bakrani and the turning for Mohenjo-daro. The railway line on the west bank of the Indus also passes through the area.",
+        "records": "Dokri is a taluka headquarters with its own Mukhtiarkar's office, which keeps the land record for the dehs of Dokri Taluka, including the land around Mohenjo-daro.",
+        "tips": [
+            "This is rice land. Ask about waterlogging and salinity, and look at the field after irrigation if you can.",
+            "Land close to the Mohenjo-daro site can be subject to heritage protection rules. Confirm what is allowed before buying.",
+            "Compare prices per acre with land on the same watercourse, since water makes more difference than location.",
+        ],
+    },
+    "bakrani": {
+        "getting": "Bakrani is on the road south from Larkana towards Dokri and Mohenjo-daro, close enough to the city for daily travel to work, school and the markets.",
+        "records": "Bakrani is a taluka headquarters, and its Mukhtiarkar's office keeps the revenue record for the dehs of Bakrani Taluka. Plots along the road towards Larkana may fall inside a housing scheme with its own file, so ask which applies.",
+        "tips": [
+            "On the Larkana side, check whether a plot is part of an approved scheme or simply divided farmland sold as plots.",
+            "Ask how the area drained after past heavy rains before you choose a low-lying plot.",
+            "For farmland, check that there is a recorded path to the field.",
+        ],
+    },
+    "qambar": {
+        "getting": "Qambar is linked to Larkana by a direct road to the east, and roads lead on to Shahdadkot in the north and Warah in the south. Many residents travel to Larkana daily.",
+        "records": "Qambar is in a different district from Larkana. Qambar Shahdadkot District has its own talukas, including Qambar, Shahdadkot, Warah, Miro Khan and Nasirabad, and land in Qambar is recorded with the Mukhtiarkar's office there, not in Larkana.",
+        "tips": [
+            "Because the district is separate, get the certified record from the Qambar office even if the seller lives in Larkana.",
+            "Parts of the district were badly hit by past floods. Ask what happened to the plot or field in those years.",
+            "For shops, compare the bazaar with the Larkana road, where newer commercial property has come up.",
+        ],
+    },
+    "shahdadkot": {
+        "getting": "Shahdadkot is in the north-west of Sindh, reached from Larkana through Qambar or from Ratodero by the roads running west. Roads continue from the city towards Jacobabad and into Balochistan.",
+        "records": "Shahdadkot is a taluka of Qambar Shahdadkot District, with its own Mukhtiarkar's office for the land record. District-level offices are in Qambar.",
+        "tips": [
+            "Rice land values follow the water. Check the canal supply and the land's position on the watercourse.",
+            "The area has a history of flooding, so ask about protective bunds and how the land drained.",
+            "For trade premises, check access for trucks and trolleys during the paddy season.",
+        ],
+    },
+    "shikarpur": {
+        "getting": "Shikarpur lies on the route between Sukkur and Jacobabad, and the Indus Highway links it south to Ratodero and Larkana. It also has a station on the railway line towards Jacobabad.",
+        "records": "Shikarpur District has four talukas: Shikarpur, Lakhi, Garhi Yasin and Khanpur. City property is registered with the Sub-Registrar in Shikarpur, and farmland is on the revenue record of the taluka it lies in.",
+        "tips": [
+            "Old-city houses often have shared walls, narrow lanes and several family owners. Check each of these before agreeing a price.",
+            "Some old buildings have heritage value, which can limit how far they may be altered.",
+            "On the outskirts, confirm that a new colony has an approved layout and proper road access.",
+        ],
+    },
+}

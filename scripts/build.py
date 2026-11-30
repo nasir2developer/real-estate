@@ -13,13 +13,13 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from content_areas import AREAS  # noqa: E402
+from content_areas import AREAS, EXTRA  # noqa: E402
 from content_blog import DISCLAIMER, POSTS  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://abro-estate.vercel.app"
-TODAY = datetime.date.today().isoformat()
 PUBLISHED = "2026-11-30"
+TODAY = "2026-11-30"  # date the content last changed; update when you edit content
 
 PHONE_E164 = "+923411284088"
 PHONE = "0341 1284088"
@@ -112,7 +112,7 @@ def faq_html(faqs, heading="Frequently asked questions"):
 def page(*, path, title, desc, body, schemas, image="hero", og_type="website", current="", robots="index, follow, max-image-preview:large, max-snippet:-1"):
     url = BASE + path
     w, h, alt = IMAGES[image]
-    nav = [("Home", "/", "home"), ("Areas", "/areas/", "areas"), ("Guides", "/blog/", "blog"), ("Contact", "/#contact", "contact")]
+    nav = [("Home", "/", "home"), ("Areas", "/areas/", "areas"), ("Guides", "/blog/", "blog"), ("About", "/about/", "about"), ("Contact", "/contact/", "contact")]
     links = "".join(
         f'<a href="{href}"' + (' aria-current="page"' if key == current else "") + f">{label}</a>"
         for label, href, key in nav
@@ -203,7 +203,8 @@ def page(*, path, title, desc, body, schemas, image="hero", og_type="website", c
         <li><a href="tel:{PHONE_E164}">{PHONE}</a></li>
         <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="{FB}" target="_blank" rel="noopener">Facebook</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
       </ul></div>
     </div>
     <div class="footer-bottom">
@@ -243,12 +244,15 @@ def build_area(a):
     about = "".join(f"<p>{esc(p)}</p>" for p in a["about"])
     types = "".join(f"<li><strong>{esc(t)}.</strong> {esc(d)}</li>" for t, d in a["types"])
     localities = "".join(f"<li>{esc(x)}</li>" for x in a["localities"])
+    x = EXTRA[a["slug"]]
+    tips = "".join(f"<li>{esc(t)}</li>" for t in x["tips"])
     nearby = "".join(
         f'<li><a href="/areas/{s}/">Property in {esc(AREA_BY_SLUG[s]["name"])}</a></li>' for s in a["nearby"]
     )
-    guides = "".join(
-        f'<li><a href="/blog/{p["slug"]}/">{esc(p["title"])}</a></li>' for p in POSTS[:4]
-    )
+    # two guides per area, rotated so the pages do not all carry the same list
+    i = AREAS.index(a)
+    picks = [POSTS[i % len(POSTS)], POSTS[(i + 3) % len(POSTS)]]
+    guides = "".join(f'<li><a href="/blog/{p["slug"]}/">{esc(p["title"])}</a></li>' for p in picks)
     q = (a["name"] + ", Sindh, Pakistan").replace(" ", "+").replace(",", "%2C")
     body = f"""
 <section class="page-hero">
@@ -272,15 +276,13 @@ def build_area(a):
     <ul>{types}</ul>
     <h2>Localities and surroundings</h2>
     <ul>{localities}</ul>
-    <h2>How Abra Real Estate works with you</h2>
-    <ol>
-      <li><strong>Tell us what you need.</strong> Call or WhatsApp {PHONE} with your budget and purpose, or the property you want to sell or rent out.</li>
-      <li><strong>See real options.</strong> We shortlist suitable property in {esc(a["name"])} and visit it with you.</li>
-      <li><strong>Check the papers.</strong> We go through ownership documents and the land record with you before any payment.</li>
-      <li><strong>Agree a fair price.</strong> We negotiate openly between buyer and seller.</li>
-      <li><strong>Complete the transfer.</strong> We stay with you until the sale deed is registered or the rent agreement is signed.</li>
-    </ol>
-    <p>Mukhtiar Ali, the owner of Abra Real Estate, has 15 years of experience and has handled 178 residential plot sales, 89 house rentals, 56 shop sales and 90 agricultural land sales across the area.</p>
+    <h2>Getting to {esc(a["name"])}</h2>
+    <p>{esc(x["getting"])}</p>
+    <h2>Where property records for {esc(a["name"])} are kept</h2>
+    <p>{esc(x["records"])}</p>
+    <h2>What to check when buying in {esc(a["name"])}</h2>
+    <ul>{tips}</ul>
+    <p>Abra Real Estate is run by Mukhtiar Ali from Naudero. <a href="/about/">Read about him and how he works</a>, or call {PHONE}.</p>
     <div class="map"><iframe title="Map of {esc(a["name"])}, Sindh, Pakistan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={q}&z=12&output=embed"></iframe></div>
     {faq_html(a["faqs"], "Questions about property in " + a["name"])}
     <h2>Nearby areas</h2>
@@ -356,7 +358,6 @@ def build_post(p):
     related = "".join(
         f'<li><a href="/blog/{s}/">{esc(POST_BY_SLUG[s]["title"])}</a></li>' for s in p["related"]
     )
-    areas = "".join(f'<li><a href="/areas/{a["slug"]}/">{esc(a["name"])}</a></li>' for a in AREAS)
     body = f"""
 <article>
 <header class="page-hero">
@@ -372,10 +373,9 @@ def build_post(p):
     <div class="answer"><p>{p["answer"]}</p></div>
     {p["body"]}
     {faq_html(p["faqs"])}
+    <aside class="answer" style="margin-top:40px"><p><strong>Who wrote this.</strong> This guide is published by Abra Real Estate, a property agency in Naudero, Larkana District, run by Mukhtiar Ali, who has worked in the local property market for 15 years. <a href="/about/">About us</a> · <a href="/contact/">Contact</a></p></aside>
     <h2>Related guides</h2>
     <ul>{related}</ul>
-    <h2>Areas we serve</h2>
-    <ul class="chips">{areas}</ul>
     <p class="note">{esc(DISCLAIMER)}</p>
   </div>
 </div>
@@ -428,6 +428,127 @@ def build_blog_index():
         breadcrumb_ld(trail),
     ]
     write(path, page(path=path, title=brand(title), desc=desc, body=body, schemas=schemas, current="blog"))
+
+
+def build_about():
+    path = "/about/"
+    trail = [("Home", "/"), ("About", path)]
+    title = "About Mukhtiar Ali and Abra Real Estate, Naudero"
+    desc = "Who is behind Abra Real Estate: Mukhtiar Ali, a real estate agent in Naudero, Sindh with 15 years of experience in plots, houses, shops and agricultural land."
+    body = f"""
+<section class="page-hero">
+  <div class="wrap hero-grid">
+    <div>
+      {crumbs_html(trail)}
+      <div class="eyebrow">About us</div>
+      <h1>Mukhtiar Ali and Abra Real Estate</h1>
+      <p class="sub">Abra Real Estate is a property agency in Naudero, Larkana District, Sindh. It is owned and run by Mukhtiar Ali, who has worked as a real estate agent in the local market for 15 years.</p>
+      {cta_buttons("Assalam-o-Alaikum Mukhtiar Ali, I would like to ask about a property.")}
+    </div>
+    <figure>{picture("about", lazy=False)}</figure>
+  </div>
+</section>
+<div class="section"><div class="narrow prose">
+  <ul class="facts">
+    <li><small>Experience</small><b>15 years</b></li>
+    <li><small>Plots sold</small><b>178</b></li>
+    <li><small>Houses rented</small><b>89</b></li>
+    <li><small>Shops sold</small><b>56</b></li>
+    <li><small>Land sales</small><b>90</b></li>
+  </ul>
+  <h2>Who you deal with</h2>
+  <p>When you call Abra Real Estate you speak to Mukhtiar Ali himself. There is no call centre and no junior staff passing messages. He meets clients, shows the property, goes through the papers and stays with the deal until it is finished.</p>
+  <p>He works in English, Urdu and Sindhi, and most of his clients come through people he has already helped.</p>
+  <h2>What we do</h2>
+  <ul>
+    <li><strong>Buying.</strong> Finding a plot, house, shop or piece of agricultural land that fits your purpose and budget.</li>
+    <li><strong>Selling.</strong> Advising on price, presenting the property and bringing genuine buyers.</li>
+    <li><strong>Renting.</strong> Matching landlords and tenants for houses and shops, with a written agreement.</li>
+    <li><strong>Consultation.</strong> Straight advice on value, options and timing before you commit to anything.</li>
+  </ul>
+  <h2 id="process">How we work</h2>
+  <ol>
+    <li><strong>Listen first.</strong> You explain what you need, your budget and your timing.</li>
+    <li><strong>Show real options.</strong> We shortlist property that actually fits and visit it with you.</li>
+    <li><strong>Check the papers.</strong> We go through the ownership documents and the land record with you before any payment.</li>
+    <li><strong>Agree a fair price.</strong> We negotiate openly between buyer and seller.</li>
+    <li><strong>Finish the job.</strong> We stay with you until the sale deed is registered or the rent agreement is signed.</li>
+  </ol>
+  <h2>Our principles</h2>
+  <ul>
+    <li><strong>Honest advice.</strong> Clear, direct guidance and no pressure. If a property is not right for you, we say so.</li>
+    <li><strong>Local knowledge.</strong> Fifteen years in one market means knowing the streets, the dehs and the people.</li>
+    <li><strong>Personal service.</strong> You deal with the owner at every step.</li>
+  </ul>
+  <h2>Where we work</h2>
+  <p>Our office is in <a href="/areas/naudero/">Naudero</a>, and our main service areas are Naudero, <a href="/areas/larkana/">Larkana</a> and <a href="/areas/sukkur/">Sukkur</a>. We also take enquiries from nearby towns. See <a href="/areas/">all the areas we cover</a>.</p>
+  <h2>About this website</h2>
+  <p>The <a href="/blog/">guides</a> on this site are written to answer the questions clients ask us most often. They are general information, not legal advice. If you spot something that needs correcting, please <a href="/contact/">tell us</a>.</p>
+</div></div>
+"""
+    schemas = [
+        {"@context": "https://schema.org", "@type": "AboutPage", "@id": BASE + path, "url": BASE + path, "name": title,
+         "description": desc, "isPartOf": {"@type": "WebSite", "@id": BASE + "/#website"},
+         "mainEntity": {"@type": "Person", "@id": BASE + "/#mukhtiar-ali", "name": "Mukhtiar Ali", "jobTitle": "Real Estate Agent",
+                        "telephone": PHONE_E164, "worksFor": business_ref(),
+                        "knowsLanguage": ["English", "Urdu", "Sindhi"]}},
+        breadcrumb_ld(trail),
+    ]
+    write(path, page(path=path, title=title, desc=desc, body=body, schemas=schemas, image="about", current="about"))
+
+
+def build_contact():
+    path = "/contact/"
+    trail = [("Home", "/"), ("Contact", path)]
+    title = "Contact Abra Real Estate, Naudero | Call or WhatsApp"
+    desc = f"Contact Mukhtiar Ali at Abra Real Estate in Naudero, Sindh. Call or WhatsApp {PHONE} about buying, selling or renting property in Naudero, Larkana and Sukkur."
+    faqs = [
+        ("What is the phone number of Abra Real Estate?", f"Call or WhatsApp {PHONE} (international format {PHONE_E164})."),
+        ("Where is Abra Real Estate located?", "In Naudero, Ratodero Taluka, Larkana District, Sindh, Pakistan."),
+        ("Which languages can I use?", "English, Urdu and Sindhi."),
+        ("What should I send when I first get in touch?", "Tell us whether you want to buy, sell or rent, the area, the type of property and your budget. For a sale, photographs and the size of the property help."),
+    ]
+    body = f"""
+<section class="page-hero">
+  <div class="narrow">
+    {crumbs_html(trail)}
+    <div class="eyebrow">Contact</div>
+    <h1>Contact Abra Real Estate</h1>
+    <p class="sub">Call or message Mukhtiar Ali directly. WhatsApp is usually the quickest way to reach him.</p>
+    {cta_buttons("Assalam-o-Alaikum Mukhtiar Ali, I would like to ask about a property.")}
+  </div>
+</section>
+<div class="section"><div class="narrow prose">
+  <ul class="facts">
+    <li><small>Phone and WhatsApp</small><b><a href="tel:{PHONE_E164}">{PHONE}</a></b></li>
+    <li><small>Office</small><b>Naudero, Sindh</b></li>
+    <li><small>Contact person</small><b>Mukhtiar Ali</b></li>
+    <li><small>Languages</small><b>English, Urdu, Sindhi</b></li>
+  </ul>
+  <h2>Ways to reach us</h2>
+  <ul>
+    <li><strong>WhatsApp:</strong> <a href="{WA}" target="_blank" rel="noopener">{PHONE}</a></li>
+    <li><strong>Phone:</strong> <a href="tel:{PHONE_E164}">{PHONE}</a></li>
+    <li><strong>Facebook:</strong> <a href="{FB}" target="_blank" rel="noopener">Abra Real Estate page</a></li>
+    <li><strong>In person:</strong> Naudero, Ratodero Taluka, Larkana District, Sindh, Pakistan. Please call first to arrange a time.</li>
+  </ul>
+  <h2>What to tell us</h2>
+  <ul>
+    <li>Whether you want to buy, sell, rent or just get advice.</li>
+    <li>The area you are interested in.</li>
+    <li>The type of property: plot, house, shop or agricultural land.</li>
+    <li>Your budget, or the price you have in mind.</li>
+  </ul>
+  <div class="map"><iframe title="Map of Naudero, Sindh, Pakistan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Naudero%2C+Sindh%2C+Pakistan&z=13&output=embed"></iframe></div>
+  {faq_html(faqs, "Contact questions")}
+</div></div>
+"""
+    schemas = [
+        {"@context": "https://schema.org", "@type": "ContactPage", "@id": BASE + path, "url": BASE + path, "name": title,
+         "description": desc, "isPartOf": {"@type": "WebSite", "@id": BASE + "/#website"}, "mainEntity": business_ref()},
+        breadcrumb_ld(trail), faq_ld(faqs),
+    ]
+    write(path, page(path=path, title=title, desc=desc, body=body, schemas=schemas, current="contact"))
 
 
 # ---------------------------------------------------------------- site files
@@ -487,7 +608,7 @@ def sitemap_groups():
     """Sitemap sections: (file name, label, [(path, title)])."""
     return [
         ("sitemap-pages.xml", "Main pages", [
-            ("/", "Home"), ("/areas/", "Areas we serve"), ("/blog/", "Property guides"), ("/sitemap/", "Sitemap")]),
+            ("/", "Home"), ("/about/", "About Abra Real Estate"), ("/contact/", "Contact"), ("/areas/", "Areas we serve"), ("/blog/", "Property guides")]),
         ("sitemap-locations.xml", "Locations", [(f'/areas/{a["slug"]}/', "Property in " + a["name"]) for a in AREAS]),
         ("sitemap-blogs.xml", "Blogs and guides", [(f'/blog/{p["slug"]}/', p["title"]) for p in POSTS]),
     ]
@@ -528,7 +649,7 @@ def build_html_sitemap():
     desc = "All pages of the Abra Real Estate website: main pages, locations around Naudero, Larkana and Sukkur, and property guides."
     schemas = [{"@context": "https://schema.org", "@type": "WebPage", "@id": BASE + path, "url": BASE + path, "name": title,
                 "description": desc, "isPartOf": {"@type": "WebSite", "@id": BASE + "/#website"}}, breadcrumb_ld(trail)]
-    write(path, page(path=path, title=title, desc=desc, body=body, schemas=schemas))
+    write(path, page(path=path, title=title, desc=desc, body=body, schemas=schemas, robots="noindex, follow"))
 
 
 AI_BOTS = [
@@ -619,6 +740,8 @@ def main():
     for p in POSTS:
         build_post(p)
     build_blog_index()
+    build_about()
+    build_contact()
     build_html_sitemap()
     build_404()
     build_robots()
