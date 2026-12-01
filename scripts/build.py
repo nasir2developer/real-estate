@@ -19,7 +19,7 @@ from content_blog import DISCLAIMER, POSTS  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://abro-estate.vercel.app"
 PUBLISHED = "2026-11-30"
-TODAY = "2026-11-30"  # date the content last changed; update when you edit content
+TODAY = "2026-12-01"  # date the content last changed; update when you edit content
 
 PHONE_E164 = "+923411284088"
 PHONE = "0341 1284088"
