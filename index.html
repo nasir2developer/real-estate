@@ -27,7 +27,8 @@
 <meta name="twitter:title" content="Abra Real Estate | Property Dealer in Naudero, Larkana &amp; Sukkur">
 <meta name="twitter:description" content="Abra Real Estate, property dealer in Naudero, Sindh. Buy, sell or rent plots, houses, shops and land in Naudero, Larkana and Sukkur with Mukhtiar Ali. Call 0341 1284088.">
 <meta name="twitter:image" content="https://abro-estate.vercel.app/images/hero.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23244A3A'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' text-anchor='middle' fill='%23F7F5EF'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <script>
 /* Set the saved theme and language before the page paints */
 (function () {
@@ -411,9 +412,10 @@
   .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .brand-mark {
     width: 40px; height: 40px; display: grid; place-items: center; flex: none;
-    background: var(--brand); color: #F7F5EF; border-radius: 50%;
+    background: #1F4033; color: #F7F5EF; border-radius: 50%; overflow: hidden;
     font-family: "Lora", Georgia, serif; font-size: 21px; line-height: 1;
   }
+  .brand-mark img { width: 84%; height: 84%; object-fit: contain; display: block; }
   .brand-name { font-family: var(--serif); font-size: 19px; font-weight: 500; color: var(--green); line-height: 1.15; white-space: nowrap; }
   .brand-name small {
     display: block; font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: .2em;
@@ -703,7 +705,7 @@
 
   .footer .brand-name { color: #F7F5EF; }
   .footer .brand-name small { color: var(--gold-light); }
-  .footer .brand-mark { background: #F7F5EF; color: #244A3A; }
+  .footer .brand-mark { box-shadow: inset 0 0 0 1px rgba(214, 178, 106, .45); }
 
   /* Mobile action bar */
   .bar {
@@ -880,7 +882,7 @@
 <header class="header" id="header">
   <div class="wrap nav">
     <a href="#top" class="brand" aria-label="Abra Real Estate — home">
-      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-mark" aria-hidden="true"><img src="/images/logo.png" alt="" width="40" height="40"></span>
       <span class="brand-name"><span data-i18n="brand">Abra Real Estate</span><small data-i18n="brandSub">Naudero · Sindh</small></span>
     </a>
     <nav class="links" id="links" aria-label="Main">
@@ -1138,7 +1140,7 @@
       </div>
       <div class="contact-grid">
         <div class="glass id-card reveal">
-          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-mark" aria-hidden="true"><img src="/images/logo.png" alt="" width="40" height="40"></span>
           <h3 data-i18n="name">Mukhtiar Ali</h3>
           <p class="id-brand" data-i18n="brand">Abra Real Estate</p>
           <ul>
@@ -1189,7 +1191,7 @@
     <div class="footer-grid">
       <div>
         <a href="#top" class="brand">
-          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-mark" aria-hidden="true"><img src="/images/logo.png" alt="" width="40" height="40"></span>
           <span class="brand-name"><span data-i18n="brand">Abra Real Estate</span><small data-i18n="name">Mukhtiar Ali</small></span>
         </a>
         <p data-i18n="footText">Property buying, selling, renting and consultation in Naudero, Larkana and Sukkur — Sindh, Pakistan.</p>

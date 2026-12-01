@@ -146,7 +146,8 @@ def page(*, path, title, desc, body, schemas, image="hero", og_type="website", c
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{BASE}/images/{image}.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23244A3A'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' text-anchor='middle' fill='%23F7F5EF'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <script>try{{if(localStorage.getItem('abra-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,7 +161,7 @@ def page(*, path, title, desc, body, schemas, image="hero", og_type="website", c
 <header class="header" id="header">
   <div class="wrap nav">
     <a href="/" class="brand" aria-label="Abra Real Estate — home">
-      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-mark" aria-hidden="true"><img src="/images/logo.png" alt="" width="40" height="40"></span>
       <span class="brand-name">Abra Real Estate<small>Naudero · Sindh</small></span>
     </a>
     <nav class="links" id="links" aria-label="Main">
@@ -194,7 +195,7 @@ def page(*, path, title, desc, body, schemas, image="hero", og_type="website", c
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">Abra Real Estate<small>Mukhtiar Ali</small></span></a>
+        <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"><img src="/images/logo.png" alt="" width="40" height="40"></span><span class="brand-name">Abra Real Estate<small>Mukhtiar Ali</small></span></a>
         <p>Property buying, selling, renting and consultation in Naudero, Larkana and Sukkur — Sindh, Pakistan.</p>
       </div>
       <div><h4>Areas</h4><ul>{area_links}<li><a href="/areas/">All areas</a></li></ul></div>
