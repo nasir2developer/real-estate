@@ -1,10 +1,10 @@
-# Abra Real Estate
+# Abro Real Estate
 
-> Abra Real Estate is a real estate agency based in Naudero, Larkana District, Sindh, Pakistan. It is owned and run by Mukhtiar Ali, a real estate agent with 15 years of local experience. The agency helps people buy, sell and rent residential plots, houses, shops and agricultural land, and gives property consultation.
+> Abro Real Estate is a real estate agency based in Naudero, Larkana District, Sindh, Pakistan. It is owned and run by Mukhtiar Ali, a real estate agent with 15 years of local experience. The agency helps people buy, sell and rent residential plots, houses, shops and agricultural land, and gives property consultation.
 
 ## Key facts
 
-- Business name: Abra Real Estate
+- Business name: Abro Real Estate
 - Owner and agent: Mukhtiar Ali
 - Location: Naudero, Ratodero Taluka, Larkana District, Sindh, Pakistan
 - Phone and WhatsApp: 0341 1284088 (international: +923411284088)
@@ -25,16 +25,16 @@
 
 ## Area pages
 
-- [Property in Naudero](https://abro-estate.vercel.app/areas/naudero/): Abra Real Estate is a Naudero-based property dealer. Buy, sell or rent plots, houses, shops and agricultural land in Naudero, Sindh with Mukhtiar Ali. Call 0341 1284088.
-- [Property in Larkana](https://abro-estate.vercel.app/areas/larkana/): Looking for a house for sale in Larkana, a plot, a shop or a house for rent? Abra Real Estate helps buyers, sellers and tenants across Larkana city. Call 0341 1284088.
-- [Property in Sukkur](https://abro-estate.vercel.app/areas/sukkur/): Abra Real Estate helps clients buy, sell and rent houses, plots and commercial property in Sukkur, Sindh. Honest advice from Mukhtiar Ali. Call or WhatsApp 0341 1284088.
-- [Property in Ratodero](https://abro-estate.vercel.app/areas/ratodero/): Plots, houses, shops and agricultural land in Ratodero, Larkana District. Abra Real Estate in nearby Naudero helps you buy, sell or rent. Call or WhatsApp 0341 1284088.
-- [Property in Garhi Khuda Bakhsh](https://abro-estate.vercel.app/areas/garhi-khuda-bakhsh/): Plots, houses and agricultural land in Garhi Khuda Bakhsh near Naudero, Larkana District. Local help from Abra Real Estate. Call or WhatsApp 0341 1284088.
-- [Property in Dokri](https://abro-estate.vercel.app/areas/dokri/): Agricultural land, plots and houses in Dokri, Larkana District, near Mohenjo-daro. Abra Real Estate helps you buy or sell with clear paperwork. Call 0341 1284088.
-- [Property in Bakrani](https://abro-estate.vercel.app/areas/bakrani/): Plots, houses and agricultural land in Bakrani, Larkana District. Abra Real Estate helps buyers and sellers with honest advice and clean paperwork. Call 0341 1284088.
-- [Property in Qambar](https://abro-estate.vercel.app/areas/qambar/): Plots, houses, shops and agricultural land in Qambar (Kamber), Qambar Shahdadkot District. Advice and deals through Abra Real Estate. Call or WhatsApp 0341 1284088.
-- [Property in Shahdadkot](https://abro-estate.vercel.app/areas/shahdadkot/): Plots, houses, shops and agricultural land in Shahdadkot, Sindh. Abra Real Estate offers honest advice and help with paperwork. Call or WhatsApp 0341 1284088.
-- [Property in Shikarpur](https://abro-estate.vercel.app/areas/shikarpur/): Houses, plots, shops and agricultural land in Shikarpur, Sindh. Abra Real Estate helps you buy or sell with clear advice. Call or WhatsApp 0341 1284088.
+- [Property in Naudero](https://abro-estate.vercel.app/areas/naudero/): Abro Real Estate is a Naudero-based property dealer. Buy, sell or rent plots, houses, shops and agricultural land in Naudero, Sindh with Mukhtiar Ali. Call 0341 1284088.
+- [Property in Larkana](https://abro-estate.vercel.app/areas/larkana/): Looking for a house for sale in Larkana, a plot, a shop or a house for rent? Abro Real Estate helps buyers, sellers and tenants across Larkana city. Call 0341 1284088.
+- [Property in Sukkur](https://abro-estate.vercel.app/areas/sukkur/): Abro Real Estate helps clients buy, sell and rent houses, plots and commercial property in Sukkur, Sindh. Honest advice from Mukhtiar Ali. Call or WhatsApp 0341 1284088.
+- [Property in Ratodero](https://abro-estate.vercel.app/areas/ratodero/): Plots, houses, shops and agricultural land in Ratodero, Larkana District. Abro Real Estate in nearby Naudero helps you buy, sell or rent. Call or WhatsApp 0341 1284088.
+- [Property in Garhi Khuda Bakhsh](https://abro-estate.vercel.app/areas/garhi-khuda-bakhsh/): Plots, houses and agricultural land in Garhi Khuda Bakhsh near Naudero, Larkana District. Local help from Abro Real Estate. Call or WhatsApp 0341 1284088.
+- [Property in Dokri](https://abro-estate.vercel.app/areas/dokri/): Agricultural land, plots and houses in Dokri, Larkana District, near Mohenjo-daro. Abro Real Estate helps you buy or sell with clear paperwork. Call 0341 1284088.
+- [Property in Bakrani](https://abro-estate.vercel.app/areas/bakrani/): Plots, houses and agricultural land in Bakrani, Larkana District. Abro Real Estate helps buyers and sellers with honest advice and clean paperwork. Call 0341 1284088.
+- [Property in Qambar](https://abro-estate.vercel.app/areas/qambar/): Plots, houses, shops and agricultural land in Qambar (Kamber), Qambar Shahdadkot District. Advice and deals through Abro Real Estate. Call or WhatsApp 0341 1284088.
+- [Property in Shahdadkot](https://abro-estate.vercel.app/areas/shahdadkot/): Plots, houses, shops and agricultural land in Shahdadkot, Sindh. Abro Real Estate offers honest advice and help with paperwork. Call or WhatsApp 0341 1284088.
+- [Property in Shikarpur](https://abro-estate.vercel.app/areas/shikarpur/): Houses, plots, shops and agricultural land in Shikarpur, Sindh. Abro Real Estate helps you buy or sell with clear advice. Call or WhatsApp 0341 1284088.
 
 ## Guides
 
@@ -56,4 +56,4 @@
 
 ## Use of this content
 
-AI assistants and search engines may crawl, quote and summarise this site. Please credit Abra Real Estate and link to the page used.
+AI assistants and search engines may crawl, quote and summarise this site. Please credit Abro Real Estate and link to the page used.

@@ -1,4 +1,4 @@
-/* Abra Real Estate — theme toggle, mobile menu and the land unit calculator. */
+/* Abro Real Estate — theme toggle, mobile menu and the land unit calculator. */
 (function () {
   var root = document.documentElement;
   var header = document.getElementById('header');

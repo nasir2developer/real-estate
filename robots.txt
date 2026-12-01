@@ -1,4 +1,4 @@
-# robots.txt for Abra Real Estate — https://abro-estate.vercel.app
+# robots.txt for Abro Real Estate — https://abro-estate.vercel.app
 # Every crawler is welcome: search engines, AI assistants and answer engines.
 
 User-agent: *

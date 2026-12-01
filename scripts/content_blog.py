@@ -1,7 +1,7 @@
-"""Guide (blog) content for Abra Real Estate. Edit here, then run scripts/build.py.
+"""Guide (blog) content for Abro Real Estate. Edit here, then run scripts/build.py.
 Bodies are HTML. Internal links are root-relative."""
 
-DISCLAIMER = ("This guide is general information from Abra Real Estate, not legal or tax advice. "
+DISCLAIMER = ("This guide is general information from Abro Real Estate, not legal or tax advice. "
               "Fees, tax rates and office procedures change, so confirm the current position with the "
               "Sub-Registrar, the Mukhtiarkar office or a lawyer before you pay.")
 
@@ -74,7 +74,7 @@ POSTS = [
 <li>Divide by 9 for square yards (150 sq yards), or by 272.25 for marla (about 4.96 marla).</li>
 <li>For an irregular plot, split it into rectangles and triangles, work out each and add them up.</li>
 </ol>
-<p>If you are buying in <a href="/areas/naudero/">Naudero</a> or <a href="/areas/larkana/">Larkana</a> and want a second opinion on a plot's size or price, <a href="/#contact">ask Abra Real Estate</a>.</p>
+<p>If you are buying in <a href="/areas/naudero/">Naudero</a> or <a href="/areas/larkana/">Larkana</a> and want a second opinion on a plot's size or price, <a href="/#contact">ask Abro Real Estate</a>.</p>
 """,
         "faqs": [
             ("How many square feet are in one marla?", "One marla is 272.25 square feet in the traditional measure. Some housing schemes use 225 square feet per marla."),
@@ -131,7 +131,7 @@ POSTS = [
 <li>Ask at the <strong>Sub-Registrar's office</strong> about earlier registered deeds on the property.</li>
 <li>Visit the land. Confirm the boundaries with the neighbours and see who is cultivating or living on it.</li>
 </ol>
-<p>Our <a href="/blog/verify-property-before-buying-sindh/">property verification checklist</a> covers each step in more detail. If the land is in Larkana District, <a href="/#contact">Abra Real Estate</a> can go through the papers with you.</p>
+<p>Our <a href="/blog/verify-property-before-buying-sindh/">property verification checklist</a> covers each step in more detail. If the land is in Larkana District, <a href="/#contact">Abro Real Estate</a> can go through the papers with you.</p>
 """,
         "faqs": [
             ("Can I check Sindh land records online by CNIC?", "Yes. The Board of Revenue Sindh portal, sindhzameen.gos.pk, lets you search by CNIC number. Enter the 13-digit CNIC and the captcha to see land recorded under it."),
@@ -229,7 +229,7 @@ POSTS = [
 <li>Register the sale deed at the Sub-Registrar's office and pay the balance. See <a href="/blog/property-transfer-sale-deed-sindh/">property transfer in Sindh</a>.</li>
 <li>Have the record updated in your name.</li>
 </ol>
-<p>Abra Real Estate has sold 178 residential plots over 15 years. If you want to see what is available now, <a href="/#contact">call or WhatsApp Mukhtiar Ali</a>.</p>
+<p>Abro Real Estate has sold 178 residential plots over 15 years. If you want to see what is available now, <a href="/#contact">call or WhatsApp Mukhtiar Ali</a>.</p>
 """,
         "faqs": [
             ("Is Naudero a good place to buy a plot?", "It suits buyers who want a family home in a smaller town close to relatives and farmland. Buyers who want rental income or more services usually look at Larkana city."),
@@ -275,13 +275,13 @@ POSTS = [
 
 <h2>7. Transfer</h2>
 <p>Agree the price per acre or per jareb in writing, register the sale deed at the Sub-Registrar's office, and then have the mutation entered in the record of rights through the Mukhtiarkar's office. A sale certificate from the revenue office confirming the seller's title is commonly asked for before registration. See <a href="/blog/property-transfer-sale-deed-sindh/">property transfer in Sindh</a> for the full sequence.</p>
-<p>Abra Real Estate has handled 90 agricultural land sales around <a href="/areas/naudero/">Naudero</a>, <a href="/areas/ratodero/">Ratodero</a> and <a href="/areas/larkana/">Larkana</a>. <a href="/#contact">Ask us</a> what is available and at what price per acre.</p>
+<p>Abro Real Estate has handled 90 agricultural land sales around <a href="/areas/naudero/">Naudero</a>, <a href="/areas/ratodero/">Ratodero</a> and <a href="/areas/larkana/">Larkana</a>. <a href="/#contact">Ask us</a> what is available and at what price per acre.</p>
 """,
         "faqs": [
             ("How is agricultural land measured in Sindh?", "In acres, jarebs and ghuntas. One acre is 40 ghuntas or 43,560 square feet. A jareb is commonly taken as half an acre in upper Sindh."),
             ("What is the most important thing to check when buying farmland?", "Water. Check the irrigation source, the land's position on the watercourse and its sanctioned turn, along with clear ownership in the record of rights."),
             ("What is a deh?", "A deh is a revenue village, the basic unit of the land record in Sindh. Every survey number belongs to a deh."),
-            ("Can Abra Real Estate help me buy agricultural land near Larkana?", "Yes. We deal in agricultural land in and around Naudero, Ratodero and Larkana. Call or WhatsApp 0341 1284088."),
+            ("Can Abro Real Estate help me buy agricultural land near Larkana?", "Yes. We deal in agricultural land in and around Naudero, Ratodero and Larkana. Call or WhatsApp 0341 1284088."),
         ],
         "related": ["sindh-land-record-check-online", "marla-to-square-feet-sindh-land-units"],
     },
@@ -325,7 +325,7 @@ POSTS = [
 <li>Leaving out a co-owner or heir who should have signed.</li>
 <li>Forgetting the mutation after registration.</li>
 </ul>
-<p>Abra Real Estate stays with clients through every one of these steps in <a href="/areas/naudero/">Naudero</a>, <a href="/areas/larkana/">Larkana</a> and <a href="/areas/sukkur/">Sukkur</a>. <a href="/#contact">Get in touch</a> if you would like help.</p>
+<p>Abro Real Estate stays with clients through every one of these steps in <a href="/areas/naudero/">Naudero</a>, <a href="/areas/larkana/">Larkana</a> and <a href="/areas/sukkur/">Sukkur</a>. <a href="/#contact">Get in touch</a> if you would like help.</p>
 """,
         "faqs": [
             ("What is a sale deed?", "A sale deed is the registered document that transfers ownership of property from the seller to the buyer. In Sindh it is registered at the Sub-Registrar's office for the area where the property is located."),
@@ -389,7 +389,7 @@ POSTS = [
 <li>Tenants: confirm the person renting to you is the owner or has the owner's authority, and note the meter readings on day one.</li>
 <li>Both: keep a signed copy each, and give receipts for every payment.</li>
 </ul>
-<p>Abra Real Estate has arranged 89 house rentals. If you need a tenant or a house for rent in <a href="/areas/larkana/">Larkana</a>, <a href="/areas/naudero/">Naudero</a> or <a href="/areas/sukkur/">Sukkur</a>, <a href="/#contact">contact us</a>.</p>
+<p>Abro Real Estate has arranged 89 house rentals. If you need a tenant or a house for rent in <a href="/areas/larkana/">Larkana</a>, <a href="/areas/naudero/">Naudero</a> or <a href="/areas/sukkur/">Sukkur</a>, <a href="/#contact">contact us</a>.</p>
 """,
         "faqs": [
             ("Why are rent agreements made for 11 months?", "Because a lease for more than one year must be registered. An 11-month agreement is quicker and cheaper to make, and it is renewed when it ends."),
@@ -440,7 +440,7 @@ POSTS = [
 <li>Remember your own tax on the sale and keep the receipts.</li>
 </ul>
 
-<h2>How Abra Real Estate helps sellers</h2>
+<h2>How Abro Real Estate helps sellers</h2>
 <p>Mukhtiar Ali has spent 15 years selling plots, houses, shops and agricultural land in this area. He will tell you honestly what your property is likely to fetch, bring genuine buyers and stay with you until the deed is registered. <a href="/#contact">Call or WhatsApp 0341 1284088</a>.</p>
 """,
         "faqs": [

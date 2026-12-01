@@ -3,7 +3,7 @@
 <xsl:output method="html" encoding="UTF-8" indent="yes"/>
 <xsl:template match="/">
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Sitemap | Abra Real Estate</title>
+<title>Sitemap | Abro Real Estate</title>
 <style>
 body{margin:0;padding:32px 20px;background:#F7F5EF;color:#30332F;font:16px/1.6 Inter,system-ui,sans-serif}
 main{max-width:900px;margin:0 auto}h1{font:500 30px Georgia,serif;color:#244A3A;margin:0 0 6px}
@@ -12,7 +12,7 @@ th,td{text-align:left;padding:12px 16px;border-bottom:1px solid rgba(48,51,47,.1
 th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#666B62;background:rgba(36,74,58,.06)}
 a{color:#244A3A}td:last-child{white-space:nowrap;color:#666B62}
 </style></head><body><main>
-<h1>Abra Real Estate sitemap</h1>
+<h1>Abro Real Estate sitemap</h1>
 <xsl:choose>
 <xsl:when test="s:sitemapindex">
 <p>This index lists <xsl:value-of select="count(s:sitemapindex/s:sitemap)"/> sitemaps, one per section of the site.</p>
