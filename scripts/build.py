@@ -137,6 +137,8 @@ def page(*, path, title, desc, body, schemas, image="hero", og_type="website", c
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="Abra Real Estate">
+<meta name="application-name" content="Abra Real Estate">
+<meta name="apple-mobile-web-app-title" content="Abra Real Estate">
 <meta property="og:locale" content="en_PK">
 <meta property="og:image" content="{BASE}/images/{image}.jpg">
 <meta property="og:image:width" content="{w}">
